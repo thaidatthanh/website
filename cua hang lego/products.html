@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sản phẩm - LEGO Store</title>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <img src="images/lego.png" alt="Logo" class="logo" />
+      <h1><a href="index.html">LEGO Store</a></h1>
+    </div>
+    <nav>
+      <a href="index.html">Trang chủ</a>
+      <a href="products.html">Sản phẩm</a>
+      <a href="cart.html">Giỏ hàng</a>
+      <a href="search.html">Tìm kiếm</a>
+      <a href="lien_he.html">Liên hệ</a>
+      <a href="chinh_sach.html">Chính sách</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="container">
+      <!-- Bộ lọc bên trái -->
+      <aside class="filters">
+        <h3>Khoảng Giá</h3>
+        <input type="number" id="priceMin" placeholder="₫ TỪ">
+        <input type="number" id="priceMax" placeholder="₫ ĐẾN">
+        <button onclick="applyPriceFilter()">ÁP DỤNG</button>
+
+        <h3>Đánh Giá</h3>
+        <div id="rating-filter">
+          <div onclick="setRatingFilter(5)">★★★★★ trở lên</div>
+          <div onclick="setRatingFilter(4)">★★★★☆ trở lên</div>
+          <div onclick="setRatingFilter(3)">★★★☆☆ trở lên</div>
+          <div onclick="setRatingFilter(2)">★★☆☆☆ trở lên</div>
+        </div>
+      </aside>
+
+      <!-- Nội dung sản phẩm -->
+      <section class="main-content">
+        <h2>Tất cả sản phẩm</h2>
+
+        <!-- Bộ lọc chọn loại LEGO -->
+        <div style="text-align:center; margin-bottom: 1em;">
+          <label for="filter">Lọc theo loại LEGO:</label>
+          <select id="filter" onchange="filterProducts()">
+            <option value="all">Tất cả</option>
+            <option value="city">City</option>
+            <option value="starwars">Star Wars</option>
+            <option value="classic">Classic</option>
+            <option value="technic">Technic</option>
+            <option value="friends">Friends</option>
+            <option value="ninjago">Ninjago</option>
+          </select>
+        </div>
+
+        <!-- Danh sách sản phẩm -->
+        <div class="product-list" id="product-list">
+          <!-- JavaScript sẽ render sản phẩm ở đây -->
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

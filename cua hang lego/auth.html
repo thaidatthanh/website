@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Đăng nhập / Đăng ký - LEGO Store</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f9f9f9;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 400px;
+      margin: 60px auto;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      padding: 30px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    form {
+      display: none;
+      flex-direction: column;
+    }
+
+    form.active {
+      display: flex;
+    }
+
+    label {
+      margin: 10px 0 5px;
+      font-weight: bold;
+    }
+
+    input {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 10px;
+      background: #ffcc00;
+      border: none;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .toggle-link {
+      text-align: center;
+      margin-top: 15px;
+    }
+
+    .toggle-link a {
+      color: #007bff;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2 id="form-title">Đăng nhập</h2>
+
+    <!-- Form Đăng nhập -->
+    <form id="login-form" class="active">
+      <label for="login-email">Email:</label>
+      <input type="email" id="login-email" required>
+
+      <label for="login-password">Mật khẩu:</label>
+      <input type="password" id="login-password" required>
+
+      <button type="submit">Đăng nhập</button>
+
+      <div class="toggle-link">
+        Chưa có tài khoản? <a onclick="showRegister()">Tạo tài khoản</a>
+      </div>
+    </form>
+
+    <!-- Form Đăng ký -->
+    <form id="register-form">
+      <label for="register-name">Họ tên:</label>
+      <input type="text" id="register-name" required>
+
+      <label for="register-email">Email:</label>
+      <input type="email" id="register-email" required>
+
+      <label for="register-password">Mật khẩu:</label>
+      <input type="password" id="register-password" required>
+
+      <label for="register-confirm">Nhập lại mật khẩu:</label>
+      <input type="password" id="register-confirm" required>
+
+      <button type="submit">Đăng ký</button>
+
+      <div class="toggle-link">
+        Đã có tài khoản? <a onclick="showLogin()">Đăng nhập</a>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    function showRegister() {
+      document.getElementById("login-form").classList.remove("active");
+      document.getElementById("register-form").classList.add("active");
+      document.getElementById("form-title").innerText = "Đăng ký";
+    }
+
+    function showLogin() {
+      document.getElementById("register-form").classList.remove("active");
+      document.getElementById("login-form").classList.add("active");
+      document.getElementById("form-title").innerText = "Đăng nhập";
+    }
+  </script>
+</body>
+</html>

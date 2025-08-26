@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thanh toán - LEGO Store</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1><a href="index.html">LEGO Store</a></h1>
+    <nav>
+      <a href="index.html">Trang chủ</a>
+      <a href="products.html">Sản phẩm</a>
+      <a href="cart.html">Giỏ hàng</a>
+      <a href="search.html">Tìm kiếm</a>
+      <a href="lien_he.html">Liên hệ</a>
+      <a href="chinh_sach.html">Chính sách</a>
+    </nav>
+  </header>
+  <main>
+    <h2>Thông tin thanh toán</h2>
+    <form onsubmit="saveOrder(event)">
+      <label>Họ tên: <input type="text" id="name" required></label><br>
+      <label>Địa chỉ: <input type="text" id="address" required></label><br>
+      <label>Số điện thoại: <input type="text" id="phone" required></label><br>
+      <button type="submit">Xác nhận đơn hàng</button>
+    </form>
+  </main>
+  <script src="js/script.js"></script>
+</body>
+</html>
